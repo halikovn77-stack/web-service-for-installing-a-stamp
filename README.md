@@ -45,8 +45,8 @@
 ### 1. Клонируйте репозиторий
 
 ```bash
-git clone https://github.com/your-username/stamp-service.git
-cd stamp-service
+git clone https://github.com/halikovn77-stack/web-service-for-installing-a-stamp.git
+cd web-service-for-installing-a-stamp
 ```
 
 ### 2. Создайте виртуальное окружение
