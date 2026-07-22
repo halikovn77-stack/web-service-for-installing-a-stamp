@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stamp Service – нанесение штампа</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Пользовательские стили -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container mt-4">
+        <h1 class="mb-4"><span class="badge bg-primary">Stamp Service</span></h1>
+        
+        <!-- ИНСТРУКЦИЯ-АККОРДЕОН -->
+        <div class="accordion mb-4" id="instructionAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOne">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                        <i class="bi bi-question-circle me-2"></i> Как пользоваться сервисом
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#instructionAccordion">
+                    <div class="accordion-body">
+                        <ol>
+                            <li><strong>Введите токен</strong> – получите его у администратора.</li>
+                            <li><strong>Загрузите файл</strong> – поддерживаются изображения (JPG, PNG, GIF, BMP) и PDF.</li>
+                            <li><strong>Настройте штамп</strong>:
+                                <ul>
+                                    <li>Текст – основное содержание штампа (до 500 символов).</li>
+                                    <li>Цвет – выберите цвет текста.</li>
+                                    <li>Размер шрифта – от 8 до 200 пунктов.</li>
+                                    <li>Позиция – выберите место на документе (9 вариантов).</li>
+                                    <li>Прозрачность – от 0 (полностью прозрачный) до 1 (непрозрачный).</li>
+                                    <li>Поворот – угол поворота штампа в градусах.</li>
+                                    <li>Отступ – расстояние от края документа.</li>
+                                    <li>Дата/время – автоматически добавит текущую дату и время.</li>
+                                    <li>Рамка – можно включить, настроить толщину и цвет (по умолчанию цвет текста).</li>
+                                </ul>
+                            </li>
+                            <li><strong>Смотрите предпросмотр</strong> – изменения применяются мгновенно.</li>
+                            <li><strong>Нажмите "Нанести штамп"</strong> – файл автоматически скачается в папку Загрузки с префиксом "stamped_".</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Левая колонка: форма -->
+            <div class="col-md-6">
+                <form id="stamp-form" enctype="multipart/form-data">
+                    <!-- Токен -->
+                    <div class="mb-2">
+                        <label class="form-label">Токен</label>
+                        <input type="text" class="form-control" id="token" value="token_1_secure" required>
+                    </div>
+
+                    <!-- Файл -->
+                    <div class="mb-2">
+                        <label class="form-label">Файл (изображение или PDF)</label>
+                        <input type="file" class="form-control" id="file" accept=".jpg,.jpeg,.png,.gif,.bmp,.pdf" required>
+                    </div>
+
+                    <!-- Текст -->
+                    <div class="mb-2">
+                        <label class="form-label">Текст штампа</label>
+                        <input type="text" class="form-control" id="text" value="СОГЛАСОВАНО" required>
+                    </div>
+
+                    <!-- Цвет и размер -->
+                    <div class="row">
+                        <div class="col-6">
+                            <label class="form-label">Цвет</label>
+                            <input type="color" class="form-control form-control-color" id="color" value="#FF0000">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Размер шрифта</label>
+                            <input type="number" class="form-control" id="font_size" value="24" min="8" max="200">
+                        </div>
+                    </div>
+
+                    <!-- Позиция -->
+                    <div class="mb-2">
+                        <label class="form-label">Позиция</label>
+                        <select class="form-select" id="position">
+                            <option value="top-left">Верхний левый</option>
+                            <option value="top-center">Верхний центр</option>
+                            <option value="top-right">Верхний правый</option>
+                            <option value="center-left">Центр левый</option>
+                            <option value="center" selected>Центр</option>
+                            <option value="center-right">Центр правый</option>
+                            <option value="bottom-left">Нижний левый</option>
+                            <option value="bottom-center">Нижний центр</option>
+                            <option value="bottom-right">Нижний правый</option>
+                        </select>
+                    </div>
+
+                    <!-- Прозрачность и поворот -->
+                    <div class="row">
+                        <div class="col-6">
+                            <label class="form-label">Прозрачность</label>
+                            <input type="range" class="form-range" id="opacity" min="0" max="1" step="0.1" value="1.0">
+                            <span id="opacity-label">1.0</span>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Поворот (градусы)</label>
+                            <input type="number" class="form-control" id="rotation" value="0" min="-360" max="360">
+                        </div>
+                    </div>
+
+                    <!-- Отступ -->
+                    <div class="mb-2">
+                        <label class="form-label">Отступ от края (px)</label>
+                        <input type="number" class="form-control" id="margin" value="10" min="0" max="500">
+                    </div>
+
+                    <!-- Дата/время -->
+                    <div class="form-check mb-2">
+                        <input type="checkbox" class="form-check-input" id="include_datetime">
+                        <label class="form-check-label">Добавить дату/время</label>
+                    </div>
+
+                    <!-- Рамка -->
+                    <div class="card mb-2">
+                        <div class="card-header">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="show_border">
+                                <label class="form-check-label fw-bold">Показать рамку</label>
+                            </div>
+                        </div>
+                        <div class="card-body border-settings" id="border-settings" style="display:none;">
+                            <div class="row">
+                                <div class="col-6">
+                                    <label class="form-label">Толщина рамки</label>
+                                    <input type="number" class="form-control" id="border_thickness" value="2" min="1" max="20">
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label">Цвет рамки</label>
+                                    <input type="color" class="form-control form-control-color" id="border_color" value="#FF0000">
+                                    <small class="text-muted">Измените, если нужен другой цвет</small>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <label class="form-label">Отступ текста от рамки (px)</label>
+                                <input type="number" class="form-control" id="text_padding" value="5" min="0" max="50">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Кнопка отправки -->
+                    <button type="submit" class="btn btn-primary w-100">Нанести штамп</button>
+                </form>
+                <div id="result" class="mt-3"></div>
+            </div>
+
+            <!-- Правая колонка: точный предпросмотр -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0"><i class="bi bi-eye"></i> Предпросмотр</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <div id="preview-container" style="position:relative; background: #f0f0f0; border: 2px dashed #aaa; min-height: 300px; width: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                            <img id="preview-image" src="" alt="Предпросмотр" style="max-width:100%; max-height:500px; display:none; object-fit: contain;">
+                            <div id="preview-placeholder" style="color:#999; font-size:1.2rem; text-align:center;">
+                                Загрузите файл для предпросмотра
+                            </div>
+                        </div>
+                        <div class="mt-2 small text-muted">
+                            <span id="preview-info">Настройте параметры</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS и зависимости -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Пользовательский скрипт -->
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
