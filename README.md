@@ -31,12 +31,12 @@
 - Pillow (обработка изображений)
 - pypdf + reportlab (работа с PDF)
 - PyMuPDF (конвертация PDF → изображение для предпросмотра)
-- filetype (определение MIME-типов)
+- magic (определение MIME-типов)
 - Pydantic (валидация данных)
 
 **Frontend**:
 - Bootstrap 5 (адаптивный дизайн)
-- Vanilla JavaScript (интерактивность, предпросмотр)
+- JavaScript (интерактивность, предпросмотр)
 
 ---
 
